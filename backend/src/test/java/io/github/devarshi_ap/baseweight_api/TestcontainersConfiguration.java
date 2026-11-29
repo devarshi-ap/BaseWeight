@@ -8,7 +8,7 @@ import org.testcontainers.utility.DockerImageName;
 
 // proxyBeanMethods=false tells Spring that bean methods don't call each other (so Spring doesn't need to wrap the class)
 @TestConfiguration(proxyBeanMethods=false)
-class TestcontainersConfiguration {
+public class TestcontainersConfiguration {
     
     @Bean // registers a Spring bean
     @ServiceConnection // connects this container to my datasource
