@@ -1,0 +1,21 @@
+# Build output
+target/
+
+# IDE and editor folders
+.idea/
+.vscode/
+*.iml
+
+# OS junk
+.DS_Store
+
+# Version control and local environment
+.git/
+.gitignore
+.env
+.env.*
+
+# Not needed in the image
+HELP.md
+*.log
+Dockerfile*
