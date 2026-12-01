@@ -10,12 +10,26 @@ spring:
       connection-timeout: 5000 # 5s in ms
       maximum-pool-size: 10
       leak-detection-threshold: 15000
+  config:
+    import: "optional:file:../.env[.properties]"
   jpa:
     hibernate:
       ddl-auto: validate
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID}
+            client-secret: ${GOOGLE_CLIENT_SECRET}
+            scope: [openid, profile, email]
 
 server:
   port: ${PORT:8080}
+  request:
+    header:
+      forwarded:
+        strategy: framework
 
 management:
   endpoint:

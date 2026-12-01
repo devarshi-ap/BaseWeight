@@ -1,4 +1,3 @@
-/// <reference types="vitest/config" />
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 
@@ -10,7 +9,9 @@ export default defineConfig({
   // frontend runs on localhost:5173 vs. backend on localhost:8080 (port mismatch, so browser treats them as diff origins and throws CORS error)
   server: {
     proxy: {
-      '/api': 'http://localhost:8080',
+      '/api': { target: 'http://localhost:8080', xfwd: true },
+      '/oauth2': { target: 'http://localhost:8080', xfwd: true },
+      '/login': { target: 'http://localhost:8080', xfwd: true },
     },
   },
 
