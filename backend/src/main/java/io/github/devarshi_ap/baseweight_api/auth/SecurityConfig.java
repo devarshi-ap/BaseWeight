@@ -15,9 +15,17 @@ import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.logout.HttpStatusReturningLogoutSuccessHandler;
 import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 
+import io.github.devarshi_ap.baseweight_api.user.GoogleOidcUserService;
+
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
+
+    private final GoogleOidcUserService googleOidcUserService;
+
+    public SecurityConfig(GoogleOidcUserService googleOidcUserService) {
+        this.googleOidcUserService = googleOidcUserService;
+    }
     
     // HttpSecurity object = builder class in Spring Security used to configure web-based security for HTTP requests and build a SecurityFilterChain
     // SeucrityFilterChain class = Spring Security interface that defines an list of security filters applied to matching incoming HTTP requests
@@ -34,6 +42,9 @@ public class SecurityConfig {
             // Google login: always land on the frontend home page afterwards
             .oauth2Login(oauth -> oauth
                 .defaultSuccessUrl("/", true)
+                .userInfoEndpoint(userInfo -> userInfo
+                    .oidcUserService(googleOidcUserService)
+                )
             )
             // Stop Spring Security from redirecting API calls to login page and instead return a plain 401 Unauthorized status
             .exceptionHandling(ex -> ex
