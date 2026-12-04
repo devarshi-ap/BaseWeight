@@ -1,3 +1,4 @@
+# builds the jar in one container and ships it in a slim, non-root one
 # ---------- Stage 1: build (build the application) ----------
 FROM eclipse-temurin:21-jdk-noble AS build
 WORKDIR /app

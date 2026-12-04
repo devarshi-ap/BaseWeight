@@ -1,3 +1,4 @@
+# summons a local Postgres in one command, so don't need to install a database on your laptop again.
 services:
   db:
     image: postgres:17
