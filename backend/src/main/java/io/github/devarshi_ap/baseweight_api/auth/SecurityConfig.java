@@ -15,8 +15,6 @@ import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.logout.HttpStatusReturningLogoutSuccessHandler;
 import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 
-import io.github.devarshi_ap.baseweight_api.user.GoogleOidcUserService;
-
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
