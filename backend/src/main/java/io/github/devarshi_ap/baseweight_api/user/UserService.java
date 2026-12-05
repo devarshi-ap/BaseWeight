@@ -28,4 +28,14 @@ public class UserService {
                 new User(googleSub, email, name, UnitPreference.IMPERIAL) // default unit is IMPERIAL
             ));
     }
+
+    /*
+    getByGoogleSub(String googleSub), which returns the User or throws if none exists, e.g. when a session still references a deleted account.
+    Mark it @Transactional(readOnly = true). That tells Spring and Hibernate no writes will happen, which skips dirty checking and documents the intent. */
+
+    @Transactional(readOnly=true)
+    public User getByGoogleSub(String googleSub) {
+        return userRepository.findByGoogleSub(googleSub)
+            .orElseThrow(() -> new UserNotFoundException(googleSub));
+    }
 }
