@@ -56,7 +56,7 @@ public class SecurityConfig {
                 .logoutUrl("/api/auth/logout")
                 .logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler(HttpStatus.NO_CONTENT))
                 .invalidateHttpSession(true)
-                .deleteCookies("JSESSIONID") // TODO: once sessions move to Postgres with Spring Session, the cookie name changes from JSESSIONID to SESSION
+                .deleteCookies("SESSION") // TO-DO[RESOLVED]: once sessions move to Postgres with Spring Session, the cookie name changes from JSESSIONID to SESSION
             )
             // CSRF protection, set up for a single-page app
             .csrf(csrf -> csrf.spa());

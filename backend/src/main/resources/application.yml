@@ -23,6 +23,9 @@ spring:
             client-id: ${GOOGLE_CLIENT_ID}
             client-secret: ${GOOGLE_CLIENT_SECRET}
             scope: [openid, profile, email]
+  session:
+    jdbc:
+      initialize-schema: never
 
 server:
   port: ${PORT:8080}
@@ -30,6 +33,15 @@ server:
     header:
       forwarded:
         strategy: framework
+  servlet:
+    session:
+      timeout: 30d
+      cookie:
+        name: SESSION
+        http-only: true
+        secure: ${SESSION_COOKIE_SECURE:false}
+        same-site: lax
+
 
 management:
   endpoint:
