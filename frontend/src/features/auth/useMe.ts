@@ -1,4 +1,4 @@
-// > useMe: custom React hook that fetches, caches, and shares the currently logged-in user's profile data across your application
+// > useMe: custom React hook that fetches, caches, and shares the currently logged-in user's profile data across your application (~ @tankstack/react-query acts a cache)
 
 import { useQuery } from "@tanstack/react-query";
 import { apiGet, UnauthorizedError } from "../../api/client";
