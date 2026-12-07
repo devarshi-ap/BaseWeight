@@ -11,7 +11,7 @@ export default defineConfig({
     proxy: {
       '/api': { target: 'http://localhost:8080', xfwd: true },
       '/oauth2': { target: 'http://localhost:8080', xfwd: true },
-      '/login': { target: 'http://localhost:8080', xfwd: true },
+      '/login/oauth2': { target: 'http://localhost:8080', xfwd: true },
     },
   },
 

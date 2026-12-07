@@ -30,6 +30,8 @@ public class SecurityConfig {
     @Bean
     SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
+            // after logout, user lands on /login, and LoginPage calls /api/me, which gets a 401 now. Spring Security saves that req in a new session so it can send u back to the page after login (don't need this req cache).
+            .requestCache(cache -> cache.disable())
             .authorizeHttpRequests(auth -> auth
                 // 1. Public routes (placed first)
                 .requestMatchers("/api/health", "/actuator/health", "/actuator/health/**", "/error").permitAll()
