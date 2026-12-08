@@ -6,7 +6,15 @@
             "destination": "https://baseweight-api.onrender.com/api/:path*"
         },
         {
-            "source": "/((?!api/).*)",
+            "source": "/oauth2/:path*",
+            "destination": "https://baseweight-api.onrender.com/oauth2/:path*"
+        },
+        {
+            "source": "/login/oauth2/:path*",
+            "destination": "https://baseweight-api.onrender.com/login/oauth2/:path*"
+        },
+        {
+            "source": "/((?!api/|oauth2/|login/oauth2/).*)",
             "destination": "/index.html"
         }
     ]
