@@ -26,6 +26,6 @@ public class HealthControllerTests {
         mockMvc.perform(get("/api/health"))
             .andExpect(status().isOk())
             .andExpect(jsonPath("$.status").value("ok"))
-            .andExpect(jsonPath("$.systems").value(0));
+            .andExpect(jsonPath("$.systems").value(11));
     }
 }

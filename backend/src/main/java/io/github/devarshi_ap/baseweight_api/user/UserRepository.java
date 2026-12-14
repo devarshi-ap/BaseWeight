@@ -1,5 +1,5 @@
 /*
-Create an interface extending JpaRepository, passing your entity class and primary key type as generic arguments
+Create an interface extending JpaRepository, passing the User entity class and primary key type as generic arguments
 */
 
 package io.github.devarshi_ap.baseweight_api.user;
