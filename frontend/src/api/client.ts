@@ -36,13 +36,7 @@ async function request<T>(path: string, init: RequestInit={}): Promise<T> {
     return (await response.json()) as T;
 }
 
-// GET request. Takes an optional abort signal so pages can cancel it.
-export function apiGet<T>(path: string, signal?: AbortSignal): Promise<T> {
-    return request<T>(path, {signal});
-}
-
-// POST request. Without the token header, Spring answers 403.
-export function apiPost<T>(path: string, body?: unknown): Promise<T> {
+const buildCsrfHeaders = (): Record<string, string> => {
     const headers: Record<string, string> = {};
 
     // Attach Spring's CSRF token (XSRF-TOKEN, but same thing, C=Cross=X)
@@ -50,6 +44,20 @@ export function apiPost<T>(path: string, body?: unknown): Promise<T> {
     if (xsrfToken) {
         headers['X-XSRF-TOKEN'] = xsrfToken;
     }
+
+    return headers;
+}
+
+
+// GET request. Takes an optional abort signal so pages can cancel it.
+export function apiGet<T>(path: string, signal?: AbortSignal): Promise<T> {
+    return request<T>(path, {signal});
+}
+
+// POST request. Without the token header, Spring answers 403.
+export function apiPost<T>(path: string, body?: unknown): Promise<T> {
+    const headers = buildCsrfHeaders();
+
     // Sends JSON if a body is given
     if (body !== undefined) {
         headers['Content-Type'] = 'application/json';
@@ -62,4 +70,29 @@ export function apiPost<T>(path: string, body?: unknown): Promise<T> {
     })
 }
 
+// PUT request.
+export function apiPut<T>(path: string, body?: unknown): Promise<T> {
+    const headers = buildCsrfHeaders();
+
+    // Sends JSON if a body is given
+    if (body !== undefined) {
+        headers['Content-Type'] = 'application/json';
+    }
+
+    return request<T>(path, {
+        method: "PUT",
+        headers,
+        body: body === undefined ? undefined : JSON.stringify(body)
+    })
+}
+
+// DELETE request
+export function apiDelete<T>(path: string): Promise<T> {
+    const headers = buildCsrfHeaders();
+
+    return request<T>(path, {
+        method: "DELETE",
+        headers,
+    })
+}
 
