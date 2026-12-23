@@ -86,7 +86,23 @@ export function apiPut<T>(path: string, body?: unknown): Promise<T> {
     })
 }
 
-// DELETE request
+// PATCH request.
+export function apiPatch<T>(path: string, body?: unknown): Promise<T> {
+    const headers = buildCsrfHeaders();
+
+    // Sends JSON if a body is given
+    if (body !== undefined) {
+        headers['Content-Type'] = 'application/json';
+    }
+
+    return request<T>(path, {
+        method: "PATCH",
+        headers,
+        body: body === undefined ? undefined : JSON.stringify(body)
+    })
+}
+
+// DELETE request.
 export function apiDelete<T>(path: string): Promise<T> {
     const headers = buildCsrfHeaders();
 

@@ -1,13 +1,16 @@
-import { useQueryClient } from "@tanstack/react-query";
+import { useQueryClient, useMutation } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
-import { useMutation } from "@tanstack/react-query";
 import { useMe } from "../auth/useMe";
 import { apiPost } from "../../api/client";
+import { useUpdateUnitPref } from "./useUnitPref";
 
 export default function ProfilePage() {
     const { data } = useMe();
     const queryClient = useQueryClient();
     const navigate = useNavigate();
+    const updateUnitPref = useUpdateUnitPref();
+    const current = data?.unitPref;
+
 
     const logout = useMutation({
         mutationFn: () => apiPost("/auth/logout"),
@@ -41,8 +44,20 @@ export default function ProfilePage() {
                 {logout.isPending ? "Logging Out..." : "Log Out"}
             </button>
 
+            {(['imperial', 'metric'] as const).map((option) => (
+                <button
+                    key={option}
+                    type="button"
+                    aria-pressed={option === current}          // is this option the current one?
+                    disabled={updateUnitPref.isPending}              // disable while the mutation is pending
+                    onClick={() => updateUnitPref.mutate(option)}
+                >
+                    {option}
+                </button>
+            ))}
+
             {/* if the mutation failed, show friendly error message */}
-            {logout.isError && <p>Something went wrong. Please try again.</p>}
+            {(logout.isError || updateUnitPref.isError) && <p>Something went wrong. Please try again.</p>}
         </section>
     );
 }

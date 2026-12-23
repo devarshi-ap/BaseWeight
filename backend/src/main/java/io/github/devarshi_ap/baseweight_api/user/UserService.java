@@ -4,6 +4,9 @@ Inject the repository into this @Service class using constructor injection to pe
 
 package io.github.devarshi_ap.baseweight_api.user;
 
+import java.util.Optional;
+import java.util.UUID;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -33,5 +36,12 @@ public class UserService {
     public User getByGoogleSub(String googleSub) {
         return userRepository.findByGoogleSub(googleSub)
             .orElseThrow(() -> new UserNotFoundException(googleSub));
+    }
+
+    @Transactional
+    public User updateUnitPreference(String googleSub, UnitPreference unitPref) {
+        User user = getByGoogleSub(googleSub); // load user
+        user.setUnitPref(unitPref);
+        return user;
     }
 }
