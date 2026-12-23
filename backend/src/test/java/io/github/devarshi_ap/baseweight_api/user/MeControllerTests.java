@@ -15,6 +15,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.oidcLogin;
 
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.csrf;
+import org.springframework.http.MediaType;
+
 @SpringBootTest
 @Import(TestcontainersConfiguration.class)
 @AutoConfigureMockMvc
@@ -29,10 +33,13 @@ public class MeControllerTests {
     @Autowired
     private UserService userService;
 
+    private static final String SUB = "sub-a";
+
     @BeforeEach
     void setUp() {
         // empty table needed before for every test
         userRepository.deleteAll();
+        userService.signInOrRegister(SUB, "example1@example.com", "Steve Jobs");
     }
 
     @Test
@@ -54,5 +61,51 @@ public class MeControllerTests {
     void rejectsAnonymousUser() throws Exception {
         mockMvc.perform(get("/api/me"))
             .andExpect(status().isUnauthorized());
+    }
+
+
+    @Test
+    void anonymousPatchGets401() throws Exception {
+        mockMvc.perform(patch("/api/me")
+                .with(csrf())
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"unitPref\":\"metric\"}"))
+            .andExpect(status().isUnauthorized());
+    }
+
+    @Test
+    void patchChangesUnitPreferenceAndPersists() throws Exception {
+        mockMvc.perform(patch("/api/me")
+                .with(oidcLogin().idToken(token -> token.subject(SUB)))
+                .with(csrf())
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"unitPref\":\"metric\"}"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.unitPref").value("metric"));
+
+        mockMvc.perform(get("/api/me")
+                .with(oidcLogin().idToken(token -> token.subject(SUB))))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$.unitPref").value("metric"));
+    }
+
+    @Test
+    void patchRejectsUnknownUnitPreference() throws Exception {
+        mockMvc.perform(patch("/api/me")
+                .with(oidcLogin().idToken(token -> token.subject(SUB)))
+                .with(csrf())
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{\"unitPref\":\"feet\"}"))
+            .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void patchRejectsMissingUnitPreference() throws Exception {
+        mockMvc.perform(patch("/api/me")
+                .with(oidcLogin().idToken(token -> token.subject(SUB)))
+                .with(csrf())
+                .contentType(MediaType.APPLICATION_JSON)
+                .content("{}"))
+            .andExpect(status().isBadRequest());
     }
 }

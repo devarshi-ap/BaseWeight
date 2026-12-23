@@ -34,4 +34,11 @@ public class UserService {
         return userRepository.findByGoogleSub(googleSub)
             .orElseThrow(() -> new UserNotFoundException(googleSub));
     }
+
+    @Transactional
+    public User updateUnitPreference(String googleSub, UnitPreference unitPref) {
+        User user = getByGoogleSub(googleSub); // load user
+        user.setUnitPref(unitPref);
+        return user;
+    }
 }
