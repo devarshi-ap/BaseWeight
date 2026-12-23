@@ -3,6 +3,15 @@ import { useMe } from "../auth/useMe";
 import { useLocker } from "./useLocker";
 import type { LockerSystem } from "./types";
 import { formatWeight } from "./formatWeight";
+import GearSheet from "../gear/GearSheet";
+import { type GearResponse } from "../gear/types";
+
+
+type SheetState = 
+    | null 
+    | { mode: 'add'; presetSlotId?: number }
+    | { mode: 'edit'; gear: GearResponse };
+
 
 export default function LockerPage() {
     const me = useMe();
@@ -10,7 +19,9 @@ export default function LockerPage() {
     
     // which systems are expanded; start empty so everything is collapsed
     const [expanded, setExpanded] = useState<Set<number>>(new Set());
-
+    // Gear Sheet state
+    const [sheet, setSheet] = useState<SheetState>(null);
+    
     // Loading / error message checker
     if (locker.isPending) {
         return <p>Loading...</p>;
@@ -36,6 +47,8 @@ export default function LockerPage() {
             return next;
         })
     }
+
+
 
     return (
         <section>
@@ -73,19 +86,54 @@ export default function LockerPage() {
                                             slot.items.map(item => (
                                                 /* c. each item: name, formatWeight(item.totalWeightG, unit), and "×{item.quantity}" only when quantity > 1 */
                                                 <li key={item.id}>
-                                                    <span>{item.name}</span>
-                                                    {item.quantity > 1 && <span>x{item.quantity}</span>}
-                                                    <span> — {formatWeight(item.totalWeightG, unitPref)}</span> 
+                                                    <button type="button"
+                                                        onClick={() => setSheet({
+                                                            mode: 'edit',
+                                                            gear: {
+                                                                id: item.id,
+                                                                slotId: slot.id,           // the slot this item is inside
+                                                                name: item.name,
+                                                                unitWeightG: item.unitWeightG,
+                                                                totalWeightG: item.totalWeightG,
+                                                                quantity: item.quantity,
+                                                                photoUrl: null,         // null for now
+                                                            },
+                                                        })}
+                                                    >
+                                                        <span>{item.name}</span>
+                                                        {item.quantity > 1 && <span>x{item.quantity}</span>}
+                                                        <span> — {formatWeight(item.totalWeightG, unitPref)}</span>
+                                                    </button>
                                                 </li>
                                             ))
                                         }
                                     </ul>
 
+                                    {/* Same add gear button as below, but preselected with the slot */}
+                                    <button type="button" onClick={() => setSheet({ mode: "add", presetSlotId: slot.id })} aria-label={`Add gear to ${slot.name}`}>+</button>
                                 </li>
                             ))}
                         </ul>}
+                    
+
                 </div>
             ))}
+
+            {/* add gear button --> opens add mode with no preset slot */}
+            <button type="button" onClick={() => setSheet({ mode: "add" })}>Add Gear</button>
+
+            {/* render the sheet only while the state isn't null */}
+            {sheet && (
+                <GearSheet
+                    mode={sheet.mode}
+                    gear={sheet.mode === 'edit' ? sheet.gear : undefined}
+                    presetSlotId={sheet.mode === 'add' ? sheet.presetSlotId : undefined}
+                    onClose={() => setSheet(null)}
+                />
+            )}
+
+
+
         </section>
     );
 }
