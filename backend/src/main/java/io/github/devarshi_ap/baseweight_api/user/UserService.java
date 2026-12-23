@@ -4,9 +4,6 @@ Inject the repository into this @Service class using constructor injection to pe
 
 package io.github.devarshi_ap.baseweight_api.user;
 
-import java.util.Optional;
-import java.util.UUID;
-
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

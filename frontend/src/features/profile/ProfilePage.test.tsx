@@ -22,7 +22,7 @@ function jsonResponse(body: unknown, status = 200) {
 let resolvePatch: (response: Response) => void = () => {};
 
 function stubFetch(patchResponse?: Response) {
-    vi.stubGlobal('fetch', vi.fn((url: string, init?: RequestInit) => {
+    vi.stubGlobal('fetch', vi.fn((_url: string, init?: RequestInit) => {
         if (init?.method === 'PATCH') {
             if (patchResponse) return Promise.resolve(patchResponse);
             return new Promise<Response>((resolve) => {
