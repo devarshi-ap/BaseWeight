@@ -98,4 +98,24 @@ describe('LockerPage', () => {
         fireEvent.click(await screen.findByRole('button', { name: /Pack/ }));
         expect(screen.getByText('Empty')).toBeTruthy();
     });
+
+    it('opens the add sheet from the Add Gear button', async () => {
+        stubApi();
+        renderPage();
+
+        fireEvent.click(await screen.findByRole('button', { name: 'Add Gear' }));
+
+        expect(screen.getByRole('dialog', { name: 'Add Gear' })).toBeTruthy();
+    });
+
+    it('opens the edit sheet with the item filled in when an item is tapped', async () => {
+        stubApi();
+        renderPage();
+
+        fireEvent.click(await screen.findByRole('button', { name: /Pack/ }));
+        fireEvent.click(screen.getByRole('button', { name: /Osprey Aether 55L/ }));
+
+        expect(screen.getByRole('dialog', { name: 'Edit Gear' })).toBeTruthy();
+        expect((screen.getByLabelText('Name') as HTMLInputElement).value).toBe('Osprey Aether 55L');
+    });
 });
