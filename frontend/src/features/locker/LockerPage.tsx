@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { useMe } from "../auth/useMe";
 import { useLocker } from "./useLocker";
-import type { LockerSystem } from "./types";
+import type { LockerItem, LockerSystem } from "./types";
 import { formatWeight } from "./formatWeight";
 import GearSheet from "../gear/GearSheet";
 import { type GearResponse } from "../gear/types";
+import SystemRow from "./SystemRow";
 
 
 type SheetState = 
@@ -17,8 +18,6 @@ export default function LockerPage() {
     const me = useMe();
     const locker = useLocker();
     
-    // which systems are expanded; start empty so everything is collapsed
-    const [expanded, setExpanded] = useState<Set<number>>(new Set());
     // Gear Sheet state
     const [sheet, setSheet] = useState<SheetState>(null);
     
@@ -35,20 +34,24 @@ export default function LockerPage() {
     const data = locker.data;
     const unitPref = me.data?.unitPref;
 
-    // Toggle a system open or closed by id
-    function toggleId(systemId: number) {
-        setExpanded((prev) => {
-            const next = new Set(prev);
-            if (next.has(systemId)) {
-                next.delete(systemId);
-            } else {
-                next.add(systemId);
-            }
-            return next;
-        })
+    const handleAddGear = (slotId: number) => {
+        setSheet({ mode: "add", presetSlotId: slotId });
     }
 
-
+    const handleEditGear = (item: LockerItem, slotId: number) => {
+        setSheet({
+            mode: 'edit',
+            gear: {
+                id: item.id,
+                slotId: slotId,           // the slot this item is inside
+                name: item.name,
+                unitWeightG: item.unitWeightG,
+                totalWeightG: item.totalWeightG,
+                quantity: item.quantity,
+                photoUrl: null,         // null for now
+            }
+        });
+    }
 
     return (
         <section>
@@ -59,63 +62,7 @@ export default function LockerPage() {
             {/* Map over data.systems, one block per system */}
             {data.systems.map((system: LockerSystem) => (
                 <div key={system.id}>
-                    <button
-                        type="button"
-                        aria-expanded={expanded.has(system.id)}
-                        onClick={() => toggleId(system.id)}
-                    >
-                        {/* system name, itemCount, formatWeight(system.totalWeightG, unit) */}
-                        <span>{system.name}</span>
-                        <span>{system.itemCount} {system.itemCount === 1 ? 'item' : 'items'}</span>
-                        <span>{formatWeight(system.totalWeightG, unitPref)}</span>
-                    </button>
-
-                    {/* Only when expanded: map system.slots -> slot blocks */}
-                    {expanded.has(system.id) && 
-                        <ul>
-                            {system.slots.map(slot => (
-                                <li key={slot.id}>
-                                    {/* a. slot name, then a Core badge if slot.core, a Custom badge if slot.custom */}
-                                    <span>{slot.name}</span>
-                                    {slot.core && <span>Core</span>}
-                                    {slot.custom && <span>Custom</span>}
-
-                                    <ul>
-                                        {/* b. if slot.items.length === 0 → show "Empty" otherwise → a list of slot.items */}
-                                        {slot.items.length === 0 ? (<li>Empty</li>) : 
-                                            slot.items.map(item => (
-                                                /* c. each item: name, formatWeight(item.totalWeightG, unit), and "×{item.quantity}" only when quantity > 1 */
-                                                <li key={item.id}>
-                                                    <button type="button"
-                                                        onClick={() => setSheet({
-                                                            mode: 'edit',
-                                                            gear: {
-                                                                id: item.id,
-                                                                slotId: slot.id,           // the slot this item is inside
-                                                                name: item.name,
-                                                                unitWeightG: item.unitWeightG,
-                                                                totalWeightG: item.totalWeightG,
-                                                                quantity: item.quantity,
-                                                                photoUrl: null,         // null for now
-                                                            },
-                                                        })}
-                                                    >
-                                                        <span>{item.name}</span>
-                                                        {item.quantity > 1 && <span>x{item.quantity}</span>}
-                                                        <span> — {formatWeight(item.totalWeightG, unitPref)}</span>
-                                                    </button>
-                                                </li>
-                                            ))
-                                        }
-                                    </ul>
-
-                                    {/* Same add gear button as below, but preselected with the slot */}
-                                    <button type="button" onClick={() => setSheet({ mode: "add", presetSlotId: slot.id })} aria-label={`Add gear to ${slot.name}`}>+</button>
-                                </li>
-                            ))}
-                        </ul>}
-                    
-
+                    <SystemRow system={system} unitPref={unitPref} onAddGear={handleAddGear} onEditGear={handleEditGear}/>
                 </div>
             ))}
 
@@ -131,9 +78,6 @@ export default function LockerPage() {
                     onClose={() => setSheet(null)}
                 />
             )}
-
-
-
         </section>
     );
 }
