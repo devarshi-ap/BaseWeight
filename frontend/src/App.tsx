@@ -1,5 +1,5 @@
 
-import { Route, Routes } from "react-router";
+import { Navigate, Route, Routes } from "react-router";
 import { RequireAuth } from "./features/auth/RequireAuth";
 
 import LoginPage from "./features/auth/LoginPage";
@@ -20,6 +20,9 @@ function App() {
                     <Route path="profile" element={<ProfilePage />} />
                 </Route>
             </Route>
+            
+            {/* Catch-all route to avoid rendering blank */}
+            <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
     );
 }
