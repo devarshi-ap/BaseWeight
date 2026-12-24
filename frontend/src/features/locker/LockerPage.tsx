@@ -187,7 +187,7 @@ export default function LockerPage() {
                     <button
                         type="button"
                         onClick={() => setSheet({ mode: 'add' })}
-                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-nook-sun text-nook-sun-ink font-display text-[14px] font-semibold transition-all duration-150 hover:opacity-90 active:scale-95 whitespace-nowrap shrink-0 min-h-[40px]"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-nook-sun text-nook-sun-ink font-display text-[14px] font-semibold transition-all duration-150 hover:opacity-90 active:scale-95 whitespace-nowrap shrink-0 min-h-10"
                     >
                         <Plus className="w-4 h-4" strokeWidth={2.6} aria-hidden="true" />
                         <span>Add gear</span>

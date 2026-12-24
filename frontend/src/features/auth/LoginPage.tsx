@@ -35,7 +35,7 @@ export default function LoginPage() {
                         <h1 className="font-display text-[30px] leading-tight font-bold text-nook-ink">
                             BaseWeight
                         </h1>
-                        <p className="text-[14px] font-semibold text-nook-muted max-w-[260px]">
+                        <p className="text-[14px] font-semibold text-nook-muted max-w-65">
                             Track every ounce across your camp systems before hitting the trail.
                         </p>
                     </div>
@@ -44,8 +44,8 @@ export default function LoginPage() {
                 {/* LOGIN / SIGN IN with Google */}
                 <div className="w-full border-t-2 border-dashed border-nook-border pt-5 flex flex-col gap-3">
                     {/* LINK */}
-                    <a href="/oauth2/authorization/google" className="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-full bg-nook-leaf text-nook-card font-display text-[15px] font-semibold transition-all duration-150 hover:opacity-95 active:scale-[0.99] min-h-[48px]">
-                        <Backpack className="w-[18px] h-[18px]" aria-hidden="true" />
+                    <a href="/oauth2/authorization/google" className="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-full bg-nook-leaf text-nook-card font-display text-[15px] font-semibold transition-all duration-150 hover:opacity-95 active:scale-[0.99] min-h-12">
+                        <Backpack className="w-4.5 h-4.5" aria-hidden="true" />
                         <span>Continue with Google</span>
                     </a>
                     {/* LINK-MESSAGE */}

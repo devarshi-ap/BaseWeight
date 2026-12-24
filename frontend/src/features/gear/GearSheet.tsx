@@ -185,7 +185,7 @@ export default function GearSheet({ mode, gear, presetSlotId, onClose }: GearShe
                         aria-label="Close sheet"
                         className="w-9 h-9 rounded-full bg-nook-sun text-nook-sun-ink flex items-center justify-center shrink-0 transition-all duration-150 hover:opacity-90 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nook-leaf"
                     >
-                        <X className="w-[18px] h-[18px]" strokeWidth={2.5} aria-hidden="true" />
+                        <X className="w-4.5 h-4.5" strokeWidth={2.5} aria-hidden="true" />
                     </button>
                 </header>
 
@@ -287,7 +287,7 @@ export default function GearSheet({ mode, gear, presetSlotId, onClose }: GearShe
                         {/* 5. Quantity [+err msg] */}
                         <div className="flex flex-col gap-1.5">
                             <span className="text-[14px] font-bold text-nook-ink">Quantity</span>
-                            <div className="flex items-center justify-between rounded-2xl border-2 border-nook-border bg-nook-cream px-2 py-1.5 h-[46px]">
+                            <div className="flex items-center justify-between rounded-2xl border-2 border-nook-border bg-nook-cream px-2 py-1.5 h-11.5">
                                 <button
                                     type="button"
                                     aria-label="Decrease quantity"
@@ -295,7 +295,7 @@ export default function GearSheet({ mode, gear, presetSlotId, onClose }: GearShe
                                     disabled={quantity <= 1}
                                     className="inline-flex items-center justify-center w-8 h-8 rounded-full text-nook-muted hover:bg-nook-sand disabled:opacity-40 transition-colors"
                                 >
-                                    <Minus className="w-[18px] h-[18px]" strokeWidth={2.5} aria-hidden="true" />
+                                    <Minus className="w-4.5 h-4.5" strokeWidth={2.5} aria-hidden="true" />
                                 </button>
                                 <span id="qty-value" className="font-mono text-[14px] font-semibold text-nook-ink tabular-nums">
                                     {quantity}
@@ -307,7 +307,7 @@ export default function GearSheet({ mode, gear, presetSlotId, onClose }: GearShe
                                     disabled={quantity >= 99}
                                     className="inline-flex items-center justify-center w-8 h-8 rounded-full bg-nook-sun text-nook-sun-ink hover:opacity-90 active:scale-95 disabled:opacity-40 transition-all"
                                 >
-                                    <Plus className="w-[18px] h-[18px]" strokeWidth={2.5} aria-hidden="true" />
+                                    <Plus className="w-4.5 h-4.5" strokeWidth={2.5} aria-hidden="true" />
                                 </button>
                             </div>
 
@@ -336,7 +336,7 @@ export default function GearSheet({ mode, gear, presetSlotId, onClose }: GearShe
                         <button
                             type="submit"
                             disabled={saving}
-                            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-nook-leaf text-nook-card font-display text-[15px] font-semibold transition-all duration-150 hover:opacity-95 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nook-leaf disabled:opacity-60 min-h-[48px]"
+                            className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-nook-leaf text-nook-card font-display text-[15px] font-semibold transition-all duration-150 hover:opacity-95 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nook-leaf disabled:opacity-60 min-h-12"
                         >
                             {saving ? 'Saving...' : mode === 'add' ? 'Save gear' : 'Save changes'}
                         </button>
@@ -354,7 +354,7 @@ export default function GearSheet({ mode, gear, presetSlotId, onClose }: GearShe
                                             onClick={() =>
                                                 deleteGear.mutate(gear!.id, { onSuccess: onClose })
                                             }
-                                            className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-light-error text-light-on-error font-display text-[14px] font-semibold transition-opacity hover:opacity-90 disabled:opacity-60 min-h-[44px]"
+                                            className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-light-error text-light-on-error font-display text-[14px] font-semibold transition-opacity hover:opacity-90 disabled:opacity-60 min-h-11"
                                         >
                                             <Trash2 className="w-4 h-4" aria-hidden="true" />
                                             <span>Confirm delete</span>
@@ -365,7 +365,7 @@ export default function GearSheet({ mode, gear, presetSlotId, onClose }: GearShe
                                             type="button"
                                             disabled={saving}
                                             onClick={() => setConfirmingDelete(false)} // reset confirming delete to false (keeping)
-                                            className="px-4 py-2.5 rounded-full bg-nook-sand text-nook-ink font-display text-[14px] font-semibold transition-colors hover:bg-nook-border/60 min-h-[44px]"
+                                            className="px-4 py-2.5 rounded-full bg-nook-sand text-nook-ink font-display text-[14px] font-semibold transition-colors hover:bg-nook-border/60 min-h-11"
                                         >
                                             Keep
                                         </button>
@@ -376,7 +376,7 @@ export default function GearSheet({ mode, gear, presetSlotId, onClose }: GearShe
                                         type="button"
                                         disabled={saving}
                                         onClick={() => setConfirmingDelete(true)} // trigger above ternary by setting state
-                                        className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-light-error-container text-light-on-error-container font-display text-[14px] font-semibold transition-opacity hover:opacity-90 disabled:opacity-60 min-h-[44px]"
+                                        className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-light-error-container text-light-on-error-container font-display text-[14px] font-semibold transition-opacity hover:opacity-90 disabled:opacity-60 min-h-11"
                                     >
                                         <Trash2 className="w-4 h-4" aria-hidden="true" />
                                         <span>Delete gear</span>

@@ -50,7 +50,7 @@ export default function SlotRow({ slot, unitPref, onAddGear, onEditGear }: SlotR
                     aria-label={`Add gear to ${slot.name}`}
                     className="w-8 h-8 rounded-full bg-nook-sun text-nook-sun-ink flex items-center justify-center shrink-0 transition-all duration-150 hover:opacity-90 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nook-leaf"
                 >
-                    <Plus className="w-[18px] h-[18px]" strokeWidth={2.5} aria-hidden="true" />
+                    <Plus className="w-4.5 h-4.5" strokeWidth={2.5} aria-hidden="true" />
                 </button>
 
                 {slot.items.length === 0 
@@ -58,7 +58,7 @@ export default function SlotRow({ slot, unitPref, onAddGear, onEditGear }: SlotR
                     ? (<button
                         type="button"
                         onClick={() => onAddGear(slot.id)}
-                        className="w-full text-left bg-nook-cream/60 rounded-2xl px-3.5 py-2.5 border border-dashed border-nook-border transition-colors duration-150 hover:bg-nook-sand/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nook-leaf min-h-[42px]"
+                        className="w-full text-left bg-nook-cream/60 rounded-2xl px-3.5 py-2.5 border border-dashed border-nook-border transition-colors duration-150 hover:bg-nook-sand/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nook-leaf min-h-10.5"
                         >
                             <span className="text-[13px] font-semibold text-nook-muted italic">Empty</span>
                         </button>) 

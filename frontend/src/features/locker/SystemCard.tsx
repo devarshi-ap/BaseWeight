@@ -107,7 +107,7 @@ export default function SystemCard({ system, unitPref, expanded, onToggle, onAdd
     return (
         <article className="rounded-3xl bg-nook-card border-2 border-nook-border overflow-hidden">
             {/* System Card's Expandable Button */}
-            <button type="button" aria-expanded={expanded} aria-controls={bodyId} onClick={onToggle} className="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left hover:bg-nook-sand/40 transition-colors duration-150 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-nook-leaf min-h-[58px]">
+            <button type="button" aria-expanded={expanded} aria-controls={bodyId} onClick={onToggle} className="w-full px-4 py-3.5 flex items-center justify-between gap-2 text-left hover:bg-nook-sand/40 transition-colors duration-150 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-nook-leaf min-h-14.5">
                 {/* Button's LHS: ICON + NAME + #ITEMS */}
                 <div className="flex items-center gap-2.5 min-w-0">
                     <SystemIcon name={system.name} />

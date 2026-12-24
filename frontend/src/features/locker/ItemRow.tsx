@@ -11,7 +11,7 @@ interface ItemRowProps {
 
 export default function ItemRow({ item, unitPref, slotId, onEditGear}: ItemRowProps) {
     return (
-        <button type="button" onClick={() => onEditGear(item, slotId)} className="w-full flex items-center justify-between gap-2 bg-nook-cream rounded-2xl px-3.5 py-2.5 text-left transition-colors duration-150 hover:bg-nook-sand/70 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nook-leaf min-h-[44px]">
+        <button type="button" onClick={() => onEditGear(item, slotId)} className="w-full flex items-center justify-between gap-2 bg-nook-cream rounded-2xl px-3.5 py-2.5 text-left transition-colors duration-150 hover:bg-nook-sand/70 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nook-leaf min-h-11">
             {/* Show Item's Name & Quantity */}
             <div className="flex items-center gap-2 min-w-0">
                 <span className="text-[14px] font-semibold text-nook-ink truncate">{item.name}</span>

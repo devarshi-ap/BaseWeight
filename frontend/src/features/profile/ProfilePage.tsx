@@ -96,7 +96,7 @@ export default function ProfilePage() {
                                 aria-pressed={current === 'imperial'}
                                 disabled={updateUnitPref.isPending}
                                 onClick={() => updateUnitPref.mutate('imperial')}
-                                className={`py-2.5 px-3 rounded-full font-display text-[14px] font-semibold transition-colors duration-150 whitespace-nowrap min-h-[42px] ${
+                                className={`py-2.5 px-3 rounded-full font-display text-[14px] font-semibold transition-colors duration-150 whitespace-nowrap min-h-10.5 ${
                                 current === 'imperial'
                                     ? 'bg-nook-leaf text-nook-card'
                                     : 'text-nook-muted hover:text-nook-ink'
@@ -112,7 +112,7 @@ export default function ProfilePage() {
                                 aria-pressed={current === 'metric'}
                                 disabled={updateUnitPref.isPending}
                                 onClick={() => updateUnitPref.mutate('metric')}
-                                className={`py-2.5 px-3 rounded-full font-display text-[14px] font-semibold transition-colors duration-150 whitespace-nowrap min-h-[42px] ${
+                                className={`py-2.5 px-3 rounded-full font-display text-[14px] font-semibold transition-colors duration-150 whitespace-nowrap min-h-10.5 ${
                                 current === 'metric'
                                     ? 'bg-nook-leaf text-nook-card'
                                     : 'text-nook-muted hover:text-nook-ink'
@@ -136,9 +136,9 @@ export default function ProfilePage() {
                         type="button"
                         onClick={() => logout.mutate()}
                         disabled={logout.isPending}
-                        className="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-full bg-light-error-container border-2 border-light-error-container text-light-on-error-container font-display text-[15px] font-semibold transition-opacity duration-150 hover:opacity-90 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-error disabled:opacity-60 min-h-[48px]"
+                        className="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-full bg-light-error-container border-2 border-light-error-container text-light-on-error-container font-display text-[15px] font-semibold transition-opacity duration-150 hover:opacity-90 active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-error disabled:opacity-60 min-h-12"
                     >
-                        <LogOut className="w-[18px] h-[18px]" strokeWidth={2.3} aria-hidden="true" />
+                        <LogOut className="w-4.5 h-4.5" strokeWidth={2.3} aria-hidden="true" />
                         <span>{logout.isPending ? 'Logging out...' : 'Log out'}</span>
                     </button>
                 </div>
