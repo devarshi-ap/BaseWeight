@@ -120,32 +120,6 @@ export default function LockerPage() {
     const data = locker.data;
 
     return (
-        // <section>
-        //     {/* Summary header: data.totalItems and formatWeight(data.totalWeightG, unit) */}
-        //     <span>{data.totalItems}</span>
-        //     <span>{formatWeight(data.totalWeightG, unitPref)}</span>
-
-        //     {/* Map over data.systems, one block per system */}
-        //     {data.systems.map((system: LockerSystem) => (
-        //         <div key={system.id}>
-        //             <SystemCard system={system} unitPref={unitPref} onAddGear={handleAddGear} onEditGear={handleEditGear} />
-        //         </div>
-        //     ))}
-
-        //     {/* add gear button --> opens add mode with no preset slot */}
-        //     <button type="button" onClick={() => setSheet({ mode: "add" })}>Add Gear</button>
-
-        //     {/* render the sheet only while the state isn't null */}
-        //     {sheet && (
-        //         <GearSheet
-        //             mode={sheet.mode}
-        //             gear={sheet.mode === 'edit' ? sheet.gear : undefined}
-        //             presetSlotId={sheet.mode === 'add' ? sheet.presetSlotId : undefined}
-        //             onClose={() => setSheet(null)}
-        //         />
-        //     )}
-        // </section>
-
         <div className="w-full flex flex-col">
             {/* AnimalCrossing-inspired Summary Header with: TOTAL_ITEMS & TOTAL_WEIGHT */}
             <header className="px-5 pt-6 pb-5">
