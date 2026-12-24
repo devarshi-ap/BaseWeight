@@ -30,12 +30,21 @@ export function HealthPage() {
         return () => controller.abort();
     }, []);
 
-    switch (state.kind) {
-        case 'loading':
-            return <p>Checking system health...</p>;
-        case 'error':
-            return <p>Error: {state.message}</p>;
-        case 'success':
-            return <p>Status: {state.data.status} · Systems: {state.data.systems}</p>;
-    }
+    return (
+        <div className="min-h-screen bg-nook-cream flex items-center justify-center p-6">
+            <div className="w-full max-w-sm rounded-3xl bg-nook-card border-2 border-nook-border p-5 text-center">
+                {state.kind === 'loading' && (
+                    <p className="text-sm font-semibold text-nook-muted">Checking status...</p>
+                )}
+                {state.kind === 'error' && (
+                    <p className="text-sm font-semibold text-light-on-error-container">{state.message}</p>
+                )}
+                {state.kind === 'success' && (
+                    <p className="font-mono text-sm font-semibold text-nook-ink tabular-nums">
+                        Status: {state.data.status} · Systems: {state.data.systems}
+                    </p>
+                )}
+            </div>
+        </div>
+    );
 }

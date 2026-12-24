@@ -14,7 +14,7 @@ describe('HealthPage', () => {
 
         render(<HealthPage />);
 
-        await screen.findByText("Error: Can't reach the server right now");
+        await screen.findByText("Can't reach the server right now");
     });
 
     it('shows status and system count when the API is healthy', async () => {

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, cleanup } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter } from 'react-router';
 import ProfilePage from './ProfilePage';
@@ -47,6 +47,7 @@ function renderPage() {
 }
 
 afterEach(() => {
+    cleanup();
     vi.unstubAllGlobals();
 });
 
@@ -55,25 +56,27 @@ describe('ProfilePage unit toggle', () => {
         stubFetch(jsonResponse({ ...meFixture, unitPref: 'imperial' }));
         renderPage();
 
-        const metric = await screen.findByRole('button', { name: 'metric' });
-        const imperial = screen.getByRole('button', { name: 'imperial' });
-        expect(metric.getAttribute('aria-pressed')).toBe('true');
+        await screen.findByRole('button', { name: /metric/i });
+        expect(screen.getByRole('button', { name: /metric/i }).getAttribute('aria-pressed')).toBe('true');
 
-        fireEvent.click(imperial);
+        fireEvent.click(screen.getByRole('button', { name: /imperial/i }));
 
-        await waitFor(() => expect(imperial.getAttribute('aria-pressed')).toBe('true'));
-        expect(metric.getAttribute('aria-pressed')).toBe('false');
+        // re-query inside waitFor, so the check doesn't depend on the same DOM node surviving the re-render
+        await waitFor(() =>
+            expect(screen.getByRole('button', { name: /imperial/i }).getAttribute('aria-pressed')).toBe('true')
+        );
+        expect(screen.getByRole('button', { name: /metric/i }).getAttribute('aria-pressed')).toBe('false');
     });
 
     it('disables both options while the save is pending', async () => {
         stubFetch();
         renderPage();
 
-        fireEvent.click(await screen.findByRole('button', { name: 'imperial' }));
+        fireEvent.click(await screen.findByRole('button', { name: /imperial/i }));
 
         await waitFor(() => {
-            expect((screen.getByRole('button', { name: 'imperial' }) as HTMLButtonElement).disabled).toBe(true);
-            expect((screen.getByRole('button', { name: 'metric' }) as HTMLButtonElement).disabled).toBe(true);
+            expect((screen.getByRole('button', { name: /metric/i }) as HTMLButtonElement).disabled).toBe(true);
+            expect((screen.getByRole('button', { name: /imperial/i }) as HTMLButtonElement).disabled).toBe(true);
         });
 
         resolvePatch(jsonResponse({ ...meFixture, unitPref: 'imperial' }));

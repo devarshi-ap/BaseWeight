@@ -1,0 +1,45 @@
+@import 'tailwindcss';
+
+/* DESIGN TOKENS */
+@theme {
+    /* Core Animal Crossing NookPhone-inspired BaseWeight Palette */
+    --color-forest-green: #1b3b2b;
+    --color-nook-cream: #faf5e4;
+    --color-nook-card: #fffdf7;
+    --color-nook-sand: #f1e8ce;
+    --color-nook-border: #dfd3b0;
+    --color-nook-leaf: #1b3b2b;
+    --color-nook-mint: #4ba871;
+    --color-nook-mint-soft: #d8f1e1;
+    --color-nook-mint-ink: #164a2c;
+    --color-nook-sky-soft: #d7eff2;
+    --color-nook-sky-ink: #184e57;
+    --color-nook-sun: #f6d55c;
+    --color-nook-sun-ink: #4a3800;
+    --color-nook-ink: #3b2f23;
+    --color-nook-muted: #6e5e4e;
+
+    /* Semantic Light Tokens */
+    --color-light-primary: #032517;
+    --color-light-on-primary: #ffffff;
+    --color-light-primary-container: #1b3b2b;
+    --color-light-on-primary-container: #d8f1e1;
+    --color-light-error: #ba1a1a;
+    --color-light-on-error: #ffffff;
+    --color-light-error-container: #ffdad6;
+    --color-light-on-error-container: #93000a;
+
+    /* Typography */
+    --font-display: 'Fredoka', ui-rounded, system-ui, sans-serif;
+    --font-headline: 'Fredoka', ui-rounded, system-ui, sans-serif;
+    --font-title: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+    --font-label: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Radii */
+    --radius-sm: 8px;
+    --radius-md: 16px;
+    --radius-lg: 20px;
+    --radius-xl: 24px;
+}
