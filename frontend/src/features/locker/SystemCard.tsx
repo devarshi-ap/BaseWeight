@@ -1,4 +1,3 @@
-import { useState } from "react";
 import type { Me } from "../auth/useMe";
 import type { LockerItem, LockerSystem } from "./types";
 import { formatWeight } from "./formatWeight";
