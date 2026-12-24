@@ -151,7 +151,7 @@ export default function GearSheet({ mode, gear, presetSlotId, onClose }: GearShe
         }
     }, []);
 
-    const title = mode === 'add' ? 'Add Gear' : 'Edit Gear'; // title based on 'mode' prop passed
+    const title = mode === 'add' ? 'Add gear' : 'Edit gear'; // title based on 'mode' prop passed
     const parsedPreviewG = parseUnitWeightG();
     const mutationError = createGear.error ?? updateGear.error ?? deleteGear.error;
 

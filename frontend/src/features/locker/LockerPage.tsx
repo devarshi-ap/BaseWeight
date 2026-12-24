@@ -29,7 +29,7 @@ export default function LockerPage() {
     const [expandedIds, setExpandedIds] = useState<Set<number>>(
         () => new Set(DEFAULT_EXPANDED_SYSTEM_IDS),
     );
-    
+
     // pull out unitPref from data hook (imperial default)
     const unitPref = me.data?.unitPref ?? 'imperial';
 
@@ -46,13 +46,21 @@ export default function LockerPage() {
     const toggleSystem = (id: number) => {
         setExpandedIds((prev) => {
             const next = new Set(prev);
-            next.has(id) ? next.delete(id) : next.add(id); // toggle
+            if (next.has(id)) {  // toggle
+                next.delete(id);
+            } else {
+                next.add(id);
+            }
             return next;
         });
     };
 
     const toggleAllSystems = () => {
-        allExpanded ? setExpandedIds(new Set()) : setExpandedIds(new Set(allSystemIds));
+        if (allExpanded) {
+            setExpandedIds(new Set());
+        } else {
+            setExpandedIds(new Set(allSystemIds));
+        }
     };
 
     const handleToggleUnit = () => {
@@ -148,7 +156,7 @@ export default function LockerPage() {
                         {unitPref === 'imperial' ? 'lb / oz' : 'g / kg'}
                     </button>
                 </div>
-                
+
                 {/* 2. Actual Summary Header Boxes (Two: items, weight) */}
                 <div className="grid grid-cols-2 gap-3">
                     {/* Total Items box */}
@@ -198,18 +206,18 @@ export default function LockerPage() {
             {/* Expandable SystemCards (single column mobile, 2-column grid on desktop) */}
             <section className="px-5 flex flex-col gap-3.5 md:grid md:grid-cols-2 md:gap-4 md:items-start">
                 {data.systems.map((system: LockerSystem) => (
-                <SystemCard
-                    key={system.id}
-                    system={system}
-                    unitPref={unitPref}
-                    expanded={expandedIds.has(system.id)}
-                    onToggle={() => toggleSystem(system.id)}
-                    onAddGear={handleAddGear}
-                    onEditGear={handleEditGear}
-                />
+                    <SystemCard
+                        key={system.id}
+                        system={system}
+                        unitPref={unitPref}
+                        expanded={expandedIds.has(system.id)}
+                        onToggle={() => toggleSystem(system.id)}
+                        onAddGear={handleAddGear}
+                        onEditGear={handleEditGear}
+                    />
                 ))}
             </section>
-            
+
             {/* Gear Sheet (Add/Edit) */}
             {sheet && (
                 <GearSheet
