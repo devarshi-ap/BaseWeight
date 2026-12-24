@@ -4,14 +4,14 @@ import type { LockerItem, LockerSystem } from "./types";
 import { formatWeight } from "./formatWeight";
 import SlotRow from "./SlotRow";
 
-interface SystemRowProps {
+interface SystemCardProps {
     system: LockerSystem;
     unitPref: Me['unitPref'] | undefined;
     onAddGear: (slotId: number) => void;
     onEditGear: (item: LockerItem, slotId: number) => void;
 }
 
-export default function SystemRow({ system, unitPref, onAddGear, onEditGear }: SystemRowProps) {
+export default function SystemCard({ system, unitPref, onAddGear, onEditGear }: SystemCardProps) {
     // which systems are expanded; initial false so everything is collapsed
     const [expanded, setExpanded] = useState(false);
 
@@ -30,11 +30,11 @@ export default function SystemRow({ system, unitPref, onAddGear, onEditGear }: S
             </button>
 
             {/* Only when expanded: map system.slots -> slot blocks */}
-            {expanded && 
+            {expanded &&
                 <ul>
                     {system.slots.map(slot => (
                         <li key={slot.id}>
-                            <SlotRow slot={slot} unitPref={unitPref} onAddGear={onAddGear} onEditGear={onEditGear}/>
+                            <SlotRow slot={slot} unitPref={unitPref} onAddGear={onAddGear} onEditGear={onEditGear} />
                         </li>
                     ))}
                 </ul>
